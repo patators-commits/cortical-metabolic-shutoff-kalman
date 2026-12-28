@@ -50,7 +50,7 @@ def blindReward {n k : ℕ} (t : MetabolicTask n k) (a : Fin k) : ℝ :=
 def pointBlindPolicy {n k : ℕ} (a0 : Fin k) : Policy n k :=
   blindPolicy (fun a => if a = a0 then 1 else 0)
     (fun _ => ite_nonneg zero_le_one le_rfl)
-    ((Finset.sum_ite_eq' Finset.univ a0 (fun _ => (1 : ℝ))).trans (if_pos (Finset.mem_univ a0)))
+    ((Finset.sum_ite_eq' Finset.univ a0 (fun _ => (1 : ℝ))).trans (ite_eq_left (Finset.mem_univ a0)))
 
 def mixPolicy {n k : ℕ} (g : ℝ) (hg0 : 0 ≤ g) (hg1 : g ≤ 1) (π0 π1 : Policy n k) : Policy n k where
   prob := fun s a => (1 - g) * π0.prob s a + g * π1.prob s a
@@ -77,15 +77,15 @@ noncomputable def taskWitness : MetabolicTask 2 2 where
   uMax := 1
   U_bounds := fun s a =>
     if h : s = a then
-      ⟨(if_pos h).symm ▸ zero_le_one, (if_pos h).symm ▸ le_rfl⟩
+      ⟨(ite_eq_left h).symm ▸ zero_le_one, (ite_eq_left h).symm ▸ le_rfl⟩
     else
-      ⟨(if_neg h).symm ▸ le_rfl, (if_neg h).symm ▸ zero_le_one⟩
+      ⟨(ite_eq_right h).symm ▸ le_rfl, (ite_eq_right h).symm ▸ zero_le_one⟩
 
 def idPolicy : Policy 2 2 where
   prob := fun s a => if s = a then 1 else 0
   prob_nonneg := fun _ _ => ite_nonneg zero_le_one le_rfl
   prob_sum := fun s =>
-    (Finset.sum_ite_eq Finset.univ s (fun _ => (1 : ℝ))).trans (if_pos (Finset.mem_univ s))
+    (Finset.sum_ite_eq Finset.univ s (fun _ => (1 : ℝ))).trans (ite_eq_left (Finset.mem_univ s))
 
 /-- Smooth Bayesian Kalman precision weight `π*(λ, σ²) = 1 / (σ² + λ)`. -/
 noncomputable def kalmanPrecision (lam sigma2 : ℝ) : ℝ := 1 / (sigma2 + lam)
@@ -137,6 +137,6 @@ def buildRunTree {N A : ℕ} (L : ℕ) (hA : 0 < A) : (d : ℕ) → (off : ℕ) 
       (buildRunTree L hA d off) (buildRunTree L hA d (off + 2 ^ d))
 
 def runMergeTree (r m s : ℕ) : QueryTree (s * 2 ^ m) (2 ^ r) :=
-  buildRunTree (runLen r m s) (Nat.pos_pow_of_pos r (Nat.zero_lt_succ 1)) r 0
+  buildRunTree (runLen r m s) (Nat.two_pow_pos r) r 0
 
 end CorticalMetabolicShutoff
