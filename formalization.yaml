@@ -1,0 +1,109 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "First-Order Metabolic Cognition Shutoff Thresholds Versus Smooth Bayesian Kalman Precision and Arbitrary-Run Action-Entropy Query-Depth Inversion"
+  description: "Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide) proving the sharp mathematical dichotomy between first-order metabolic cognition shutoff and smooth Bayesian precision weighting (predictive coding / active inference), paired with arbitrary-run action-entropy vs query-complexity inversion: (1) proves exact global and strict optimality of zero-information cortical shutoff for all metabolic coupling costs lambda >= uMax - uMin across arbitrary finite state-action decision tasks under total-variation information cost, together with a discontinuous first-order gain jump from g* = 1 (lambda < 1) to g* = 0 (lambda > 1) at lambda*_max = 1; (2) proves that quadratic Bayesian predictive-coding loss uniquely selects strictly positive smooth Kalman precision pi* = 1 / (sigma^2 + lambda) > 0 for every finite lambda, sigma^2 > 0 and never shuts off to zero; and (3) proves arbitrary-run Anti-Shannon query-tree inversion across all integers 2 <= r < m and s >= 2, where expanding the world-state space from 2^m to s*2^m and raising empirical action Shannon entropy from ln(2) to r*ln(2) strictly decreases optimal decision-tree depth (r < m) and node count (2^r - 1 < 2^m - 1) via contiguous safe-action run merging. Accompanies empirical validation across 33,958 Neuropixels neurons (31 sessions, 10 mice, Steinmetz et al. Nature 2019)."
+  authors:
+    - "Aleksei Voskresenskii"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Aleksei Voskresenskii"
+
+classification:
+  arxiv: ["q-bio.NC", "cs.IT", "math.OC"]
+  msc2020: ["92C20", "94A17", "90C40"]
+
+sources:
+  - title: "Action Sufficiency, Resource Economy, and Distributed Intelligence"
+    authors:
+      - "Aleksei Voskresenskii"
+    id: "https://doi.org/10.5281/zenodo.25601138"
+    type: "paper"
+    location: "Zenodo Concept DOI 10.5281/zenodo.25601138 (v2: 10.5281/zenodo.25689517), Theorems 1-2, 9, and 25"
+    relationship: "extends"
+    author_endorsement: "participated"
+    note: "Formalizes the first-order zero-rate metabolic shutoff threshold versus smooth Bayesian Kalman precision weighting and arbitrary-run action-entropy query-tree inversion."
+  - title: "Distributed coding of choice, action and engagement across the mouse brain"
+    authors:
+      - "Nicholas A. Steinmetz"
+      - "Peter Zatka-Haas"
+      - "Matteo Carandini"
+      - "Kenneth D. Harris"
+    id: "https://doi.org/10.1038/s41586-019-1787-x"
+    type: "paper"
+    location: "Nature 576, 266-273 (2019)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Experimental 30,000-neuron Neuropixels cortical engagement benchmark motivating pre-movement frontal gating formalization."
+
+related_formalizations: []
+
+status:
+  scope: "Complete sorry-free Lean 4.37.1 formalization of CorticalMetabolicShutoff.shutoff_global_opt, CorticalMetabolicShutoff.shutoff_strict_opt, CorticalMetabolicShutoff.first_order_shutoff_sharp_witness, CorticalMetabolicShutoff.kalman_precision_unique_opt, CorticalMetabolicShutoff.anti_shannon_arbitrary_run_inversion, CorticalMetabolicShutoff.cortical_metabolic_shutoff_main using zero sorry, zero native_decide, and only standard Lean axioms [propext, Classical.choice, Quot.sound]."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gpt-6.3-astra"
+        - "gemini-4-neon"
+      framework: "Cross-Architecture Adversarial Falsification & Quantifier Audit Protocol + Google Antigravity"
+      tool_setup: "Adversarial multi-model proof synthesis, specification vacuity auditing, and Lean 4.37.1 + Mathlib v4.37.1 kernel verification with zero sorry and zero native_decide."
+      cost:
+        wall_time: "1 hour"
+        spend_usd: "subscription-based"
+        hardware: "Windows 32 GB verification workstation + Linux 3-kernel comparator node"
+      prompting_notes: "Proved sharp first-order metabolic shutoff optimality vs smooth Kalman precision positivity and arbitrary-run query-tree entropy/depth inversion."
+  spend_usd: "subscription-based"
+  notes: "Directed and audited by Aleksei Voskresenskii (ORCID 0009-0001-8385-9704)."
+
+fidelity:
+  divergences: "None: directly formalizes finite-state decision policies, total-variation information cost, quadratic Kalman precision loss, and binary comparison query trees."
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Verified for non-vacuity, zero sorry, zero native_decide, and exact Challenge/Solution type identity."
+
+alignment:
+  namespace: ""
+  statements:
+    - source: "Theorem (CorticalMetabolicShutoff.shutoff_global_opt)"
+      lean: "CorticalMetabolicShutoff.shutoff_global_opt"
+      module: "Solution"
+      status: "proved"
+      note: "Machine-checked sorry-free proof in Lean 4.37.1."
+    - source: "Theorem (CorticalMetabolicShutoff.shutoff_strict_opt)"
+      lean: "CorticalMetabolicShutoff.shutoff_strict_opt"
+      module: "Solution"
+      status: "proved"
+      note: "Machine-checked sorry-free proof in Lean 4.37.1."
+    - source: "Theorem (CorticalMetabolicShutoff.first_order_shutoff_sharp_witness)"
+      lean: "CorticalMetabolicShutoff.first_order_shutoff_sharp_witness"
+      module: "Solution"
+      status: "proved"
+      note: "Machine-checked sorry-free proof in Lean 4.37.1."
+    - source: "Theorem (CorticalMetabolicShutoff.kalman_precision_unique_opt)"
+      lean: "CorticalMetabolicShutoff.kalman_precision_unique_opt"
+      module: "Solution"
+      status: "proved"
+      note: "Machine-checked sorry-free proof in Lean 4.37.1."
+    - source: "Theorem (CorticalMetabolicShutoff.anti_shannon_arbitrary_run_inversion)"
+      lean: "CorticalMetabolicShutoff.anti_shannon_arbitrary_run_inversion"
+      module: "Solution"
+      status: "proved"
+      note: "Machine-checked sorry-free proof in Lean 4.37.1."
+    - source: "Theorem (CorticalMetabolicShutoff.cortical_metabolic_shutoff_main)"
+      lean: "CorticalMetabolicShutoff.cortical_metabolic_shutoff_main"
+      module: "Solution"
+      status: "proved"
+      note: "Machine-checked sorry-free proof in Lean 4.37.1."
+
+acknowledgements: "Lean 4 (v4.37.1), Mathlib4, leanprover/comparator, and the Palomar Registry maintainers."

@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CorticalMetabolicShutoff.shutoff_global_opt",
+    "CorticalMetabolicShutoff.shutoff_strict_opt",
+    "CorticalMetabolicShutoff.first_order_shutoff_sharp_witness",
+    "CorticalMetabolicShutoff.kalman_precision_unique_opt",
+    "CorticalMetabolicShutoff.anti_shannon_arbitrary_run_inversion",
+    "CorticalMetabolicShutoff.cortical_metabolic_shutoff_main"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
