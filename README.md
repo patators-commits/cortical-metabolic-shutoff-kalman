@@ -1,5 +1,6 @@
 # First-Order Metabolic Cognition Shutoff Thresholds Versus Smooth Bayesian Kalman Precision and Arbitrary-Run Action-Entropy Query-Depth Inversion
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25706479.svg)](https://doi.org/10.5281/zenodo.25706479)
 [![ORCID 0009-0001-8385-9704](https://img.shields.io/badge/ORCID-0009--0001--8385--9704-a6ce39)](https://orcid.org/0009-0001-8385-9704)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Anchor Monograph](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25601138-blue)](https://doi.org/10.5281/zenodo.25601138)
