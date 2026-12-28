@@ -48,37 +48,44 @@ def blindReward {n k : ℕ} (t : MetabolicTask n k) (a : Fin k) : ℝ :=
   ∑ s : Fin n, t.prior s * t.U s a
 
 def pointBlindPolicy {n k : ℕ} (a0 : Fin k) : Policy n k :=
-  blindPolicy (fun a => if a = a0 then 1 else 0) (fun a => by by_cases h : a = a0 <;> simp [h]) (by simp)
+  blindPolicy (fun a => if a = a0 then 1 else 0)
+    (fun _ => ite_nonneg zero_le_one le_rfl)
+    ((Finset.sum_ite_eq' Finset.univ a0 (fun _ => (1 : ℝ))).trans (if_pos (Finset.mem_univ a0)))
 
 def mixPolicy {n k : ℕ} (g : ℝ) (hg0 : 0 ≤ g) (hg1 : g ≤ 1) (π0 π1 : Policy n k) : Policy n k where
   prob := fun s a => (1 - g) * π0.prob s a + g * π1.prob s a
-  prob_nonneg := fun s a => by
-    have h1 := mul_nonneg (by linarith : 0 ≤ 1 - g) (π0.prob_nonneg s a)
-    have h2 := mul_nonneg hg0 (π1.prob_nonneg s a)
-    linarith
-  prob_sum := fun s => by
-    rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum, π0.prob_sum s, π1.prob_sum s]
-    ring
+  prob_nonneg := fun s a =>
+    add_nonneg (mul_nonneg (sub_nonneg.mpr hg1) (π0.prob_nonneg s a)) (mul_nonneg hg0 (π1.prob_nonneg s a))
+  prob_sum := fun s =>
+    Finset.sum_add_distrib.trans
+      ((congrArg₂ (· + ·)
+        ((Finset.mul_sum Finset.univ (fun a => π0.prob s a) (1 - g)).symm.trans
+          ((congrArg ((1 - g) * ·) (π0.prob_sum s)).trans (mul_one (1 - g))))
+        ((Finset.mul_sum Finset.univ (fun a => π1.prob s a) g).symm.trans
+          ((congrArg (g * ·) (π1.prob_sum s)).trans (mul_one g)))).trans
+        (sub_add_cancel 1 g))
 
 /-- Constructive 2-state, 2-action witness task attaining the sharp threshold `λ*_max = 1`. -/
 noncomputable def taskWitness : MetabolicTask 2 2 where
-  hn := by omega
-  hk := by omega
+  hn := Nat.zero_lt_succ 1
+  hk := Nat.zero_lt_succ 1
   prior := fun _ => (1 / 2 : ℝ)
-  prior_nonneg := fun _ => by linarith
-  prior_sum := by
-    rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-    simp only [Nat.cast_ofNat]
-    linarith
+  prior_nonneg := fun _ => div_nonneg zero_le_one zero_le_two
+  prior_sum := (Fin.sum_univ_two (fun _ : Fin 2 => (1 / 2 : ℝ))).trans (add_halves (1 : ℝ))
   U := fun s a => if s = a then (1 : ℝ) else 0
   uMin := 0
   uMax := 1
-  U_bounds := fun s a => by by_cases h : s = a <;> simp [h]
+  U_bounds := fun s a =>
+    if h : s = a then
+      ⟨(if_pos h).symm ▸ zero_le_one, (if_pos h).symm ▸ le_rfl⟩
+    else
+      ⟨(if_neg h).symm ▸ le_rfl, (if_neg h).symm ▸ zero_le_one⟩
 
 def idPolicy : Policy 2 2 where
   prob := fun s a => if s = a then 1 else 0
-  prob_nonneg := fun s a => by by_cases h : s = a <;> simp [h]
-  prob_sum := fun s => by simp
+  prob_nonneg := fun _ _ => ite_nonneg zero_le_one le_rfl
+  prob_sum := fun s =>
+    (Finset.sum_ite_eq Finset.univ s (fun _ => (1 : ℝ))).trans (if_pos (Finset.mem_univ s))
 
 /-- Smooth Bayesian Kalman precision weight `π*(λ, σ²) = 1 / (σ² + λ)`. -/
 noncomputable def kalmanPrecision (lam sigma2 : ℝ) : ℝ := 1 / (sigma2 + lam)
@@ -108,7 +115,8 @@ def ValidTree {N A : ℕ} (safe : Fin N → Fin A → Prop) (T : QueryTree N A) 
 
 def transitions {N A : ℕ} (f : Fin N → Fin A) : ℕ :=
   (Finset.univ.filter (fun i : Fin (N - 1) =>
-    f ⟨i.val, by have := i.isLt; omega⟩ ≠ f ⟨i.val + 1, by have := i.isLt; omega⟩)).card
+    f ⟨i.val, Nat.lt_of_lt_of_le i.isLt (Nat.sub_le N 1)⟩ ≠
+    f ⟨i.val + 1, Nat.add_lt_of_lt_sub i.isLt⟩)).card
 
 noncomputable def empProb {N A : ℕ} (f : Fin N → Fin A) (a : Fin A) : ℝ :=
   ((Finset.univ.filter (fun s : Fin N => f s = a)).card : ℝ) / (N : ℝ)
@@ -129,7 +137,7 @@ def buildRunTree {N A : ℕ} (L : ℕ) (hA : 0 < A) : (d : ℕ) → (off : ℕ) 
       (buildRunTree L hA d off) (buildRunTree L hA d (off + 2 ^ d))
 
 def runMergeTree (r m s : ℕ) : QueryTree (s * 2 ^ m) (2 ^ r) :=
-  buildRunTree (runLen r m s) (by positivity) r 0
+  buildRunTree (runLen r m s) (Nat.pos_pow_of_pos r (Nat.zero_lt_succ 1)) r 0
 
 end CorticalMetabolicShutoff
 
