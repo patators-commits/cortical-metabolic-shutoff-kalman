@@ -20,3 +20,7 @@ Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero nati
 
 - **Foundational Theory:** Aleksei Voskresenskii, *Action Sufficiency, Resource Economy, and Distributed Intelligence*, Zenodo (2026), Concept DOI: [`10.5281/zenodo.25601138`](https://doi.org/10.5281/zenodo.25601138) (`v2`: [`10.5281/zenodo.25689517`](https://doi.org/10.5281/zenodo.25689517)).
 - **Companion Empirical Study:** Pre-motor frontal cortical gating (`50–130 ms` on rotary-wheel-verified zero-movement trials) across `33,958` single neurons (`31` Neuropixels sessions, `10` mice, Steinmetz et al., *Nature* 2019).
+
+## Independent 3-Kernel Verification
+
+- Verified across `Lean v4.37.1`, `NanoDa`, and `con-ron` via `./scripts/verify-comparator.sh` (compatible with the [Palomar Registry](https://submit.palomar-registry.org/)).
